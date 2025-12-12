@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বাংলা সাহিত্য</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Serif Bengali',serif;background:#0f0c29;background:linear-gradient(to right,#24243e,#302b63,#0f0c29);padding:20px;min-height:100vh;overflow-x:hidden}
+.poster{max-width:1400px;margin:0 auto;position:relative}
+.header{text-align:center;color:#fff;padding:60px 20px;position:relative;z-index:10}
+.header h1{font-size:4em;margin-bottom:20px;text-shadow:0 0 20px rgba(255,215,0,.8),0 0 40px rgba(255,215,0,.5);animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 20px rgba(255,215,0,.8),0 0 40px rgba(255,215,0,.5)}to{text-shadow:0 0 30px rgba(255,215,0,1),0 0 60px rgba(255,215,0,.8),0 0 80px rgba(255,215,0,.5)}}
+.header p{font-size:1.5em;opacity:.9;animation:fadeIn 1s ease-in}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:.9;transform:translateY(0)}}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s infinite}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+.section{margin:50px 0;animation:slideUp .8s ease-out}
+@keyframes slideUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+.section-title{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:20px 40px;border-radius:15px;font-size:2.5em;margin-bottom:40px;box-shadow:0 10px 30px rgba(102,126,234,.4);position:relative;overflow:hidden;cursor:pointer;transition:all .3s}
+.section-title:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(102,126,234,.6)}
+.section-title::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent,rgba(255,255,255,.3),transparent);transform:rotate(45deg);animation:shine 3s infinite}
+@keyframes shine{0%{left:-50%}100%{left:150%}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(450px,1fr));gap:30px;padding:20px}
+.card{background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);border-radius:20px;padding:30px;box-shadow:0 15px 40px rgba(0,0,0,.5);position:relative;overflow:hidden;transition:all .4s cubic-bezier(.175,.885,.32,1.275);cursor:pointer}
+.card:hover{transform:translateY(-15px) scale(1.02);box-shadow:0 25px 60px rgba(0,0,0,.7)}
+.card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);opacity:0;transition:opacity .5s}
+.card:hover::before{opacity:1;animation:ripple 1s ease-out}
+@keyframes ripple{0%{transform:scale(0)}100%{transform:scale(1)}}
+.card-icon{font-size:4em;text-align:center;margin-bottom:15px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.item-title{font-size:1.8em;color:#ffd700;margin-bottom:15px;font-weight:700;border-bottom:3px solid #ffd700;padding-bottom:10px;animation:slideRight .5s ease-out}
+@keyframes slideRight{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+.author{font-size:1.3em;color:#b8daff;margin-bottom:20px;font-style:italic;display:flex;align-items:center;gap:10px}
+.info-box{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);padding:20px;border-radius:15px;margin-top:15px;border:1px solid rgba(255,255,255,.1)}
+.info-label{font-weight:600;color:#ffd700;margin-top:15px;font-size:1.2em;display:flex;align-items:center;gap:8px}
+.info-text{color:#e0e0e0;line-height:1.8;margin-top:8px;font-size:1.05em}
+.highlight{background:linear-gradient(120deg,#ffd700 0%,#ffed4e 100%);color:#000;padding:4px 10px;border-radius:5px;font-weight:700;box-shadow:0 2px 10px rgba(255,215,0,.3)}
+.poet-info{background:linear-gradient(135deg,rgba(255,107,107,.2) 0%,rgba(255,142,83,.2) 100%);padding:20px;border-radius:15px;margin-top:15px;border:2px solid rgba(255,107,107,.3)}
+.footer{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);color:#fff;padding:40px;text-align:center;font-size:1.2em;margin-top:60px;border-radius:20px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+.progress-bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(to right,#667eea,#764ba2,#f093fb);z-index:1000;transition:width .3s}
+.floating-btn{position:fixed;bottom:30px;right:30px;width:60px;height:60px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;box-shadow:0 10px 30px rgba(102,126,234,.5);cursor:pointer;animation:float 3s ease-in-out infinite;z-index:100}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.floating-btn:hover{transform:scale(1.1);box-shadow:0 15px 40px rgba(102,126,234,.7)}
+.achievement{position:fixed;top:20px;right:20px;background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);padding:15px 25px;border-radius:15px;color:#fff;font-weight:600;box-shadow:0 10px 30px rgba(240,147,251,.4);animation:slideInRight .5s ease-out;z-index:100;display:none}
+@keyframes slideInRight{from{opacity:0;transform:translateX(100px)}to{opacity:1;transform:translateX(0)}}
+.particle{position:fixed;pointer-events:none;animation:particleFloat 4s linear infinite}
+@keyframes particleFloat{0%{transform:translateY(100vh) rotate(0deg);opacity:1}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+@media(max-width:768px){.grid{grid-template-columns:1fr}.header h1{font-size:2.5em}.section-title{font-size:1.8em}}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="stars" id="stars"></div>
+<div class="achievement" id="achievement">🎉 নতুন জ্ঞান আনলক!</div>
+<div class="poster">
+<div class="header">
+<h1>🎭 বাংলা সাহিত্য 🎭</h1>
+<p>একাদশ-দ্বাদশ শ্রেণি | গদ্য ও কবিতা</p>
+<p>Created By Rafiya Islam Snigdha</p>
+</div>
+<div class="section">
+<div class="section-title" onclick="showAchievement()">📖 গদ্য (Prose)</div>
+<div class="grid">
+<div class="card" onclick="cardClick(this)">
+<div class="card-icon">📜</div>
+<div class="item-title">১. বাঙালার নব্য লেখকদিগের প্রতি নিবেদন</div>
+<div class="author">✍️ বঙ্কিমচন্দ্র চট্টোপাধ্যায়</div>
+<div class="info-box">
+<div class="poet-info">
+<div class="info-label">👤 লেখক:</div>
+<div class="info-text">জন্ম: <span class="highlight">২৬ জুন, ১৮৩৮</span> | স্থান: কাঁঠালপাড়া | উপাধি: <span class="highlight">সাহিত্যসম্রাট</span></div>
+</div>
+<div class="info-label">📚 রচনা:</div>
+<div class="info-text">প্রকাশ: <span class="highlight">'প্রচার' পত্রিকা, ১৮৮৫</span> | গ্রন্থ: 'বিবিধ প্রবন্ধ'</div>
+<div class="info-label">💡 মূল বক্তব্য:</div>
+<div class="info-text">যশ/টাকার জন্য নয়, <span class="highlight">দেশের মঙ্গল ও সৌন্দর্য সৃষ্টির জন্য লিখুন</span></div>
+</div>
+</div>
+<div class="card" onclick="cardClick(this)">
+<div class="card-icon">💔</div>
+<div class="item-title">২. অপরিচিতা</div>
+<div class="author">✍️ রবীন্দ্রনাথ ঠাকুর</div>
+<div class="info-box">
+<div class="poet-info">
+<div class="info-label">👤 কবি:</div>
+<div class="info-text">জন্ম: <span class="highlight">৭ মে, ১৮৬১</span> | নোবেল: <span class="highlight">১৯১৩</span></div>
+</div>
+<div class="info-label">📖 গল্প:</div>
+<div class="info-text">প্রকাশ: <span class="highlight">'সবুজপত্র' (১৯১৪)</span> | বিষয়: <span class="highlight">যৌতুক প্রথার বিরুদ্ধে</span></div>
+<div class="info-label">🎭 চরিত্র:</div>
+<div class="info-text">অনুপম (নায়ক), কল্যাণী (স্বাবলম্বী নায়িকা)</div>
+</div>
+</div>
+<div class="card" onclick="cardClick(this)">
+<div class="card-icon">🔥</div>
+<div class="item-title">৩. যৌবনের গান</div>
+<div class="author">✍️ কাজী নজরুল ইসলাম</div>
+<div class="info-box">
+<div class="poet-info">
+<div class="info-label">👤 কবি:</div>
+<div class="info-text">জন্ম: <span class="highlight">২৫ মে, ১৮৯৯</span> | উপাধি: <span class="highlight">বিদ্রোহী কবি</span></div>
+</div>
+<div class="info-label">🎤 প্রবন্ধ:</div>
+<div class="info-text">স্থান: <span class="highlight">সিরাজগঞ্জ (১৯৩২)</span> | ধরন: অভিভাষণ</div>
+<div class="info-label">💡 বিষয়:</div>
+<div class="info-text"><span class="highlight">যৌবনই জীবনের প্রাণশক্তি</span> - দেশ-কাল-জাতির সীমা অতিক্রম করে</div>
+</div>
+</div>
+<div class="card" onclick="cardClick(this)">
+<div class="card-icon">👵</div>
+<div class="item-title">৪. মাসি-পিসি</div>
+<div class="author">✍️ মানিক বন্দ্যোপাধ্যায়</div>
+<div class="info-box">
+<div class="poet-info">
+<div class="info-label">👤 লেখক:</div>
+<div class="info-text">নাম: <span class="highlight">প্রবোধকুমার বন্দ্যোপাধ্যায়</span> | জন্ম: ১৯০৮</div>
+</div>
+<div class="info-label">📖 গল্প:</div>
+<div class="info-text">প্রকাশ: <span class="highlight">'পূর্বাশা' (১৩৫২)</span> | বিষয়: <span class="highlight">নারী নির্যাতন</span></div>
+<div class="info-label">🎭 চরিত্র:</div>
+<div class="info-text">আহ্লাদি (নির্যাতিতা), মাসি-পিসি (রক্ষাকর্ত্রী)</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section">
+<div class="section-title" onclick="showAchievement()">🌸 কবিতা (Poetry)</div>
+<div class="grid">
+<div class="card" onclick="cardClick(this)">
+<div class="card-icon">🌦️</div>
+<div class="item-title">১. ঋতু বর্ণন</div>
+<div class="author">✍️ কবি অজ্ঞাত (মধ্যযুগ)</div>
+<div class="info-box">
+<div class="info-label">📜 বিষয়:</div>
+<div class="info-text">বাংলার <span class="highlight">ছয় ঋতুর বর্ণনা</span>: গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত, বসন্ত</div>
+</div>
+</div>
+<div class="card" onclick="cardClick(this)">
+<div class="card-icon">⛵</div>
+<div class="item-title">২. সোনার তরী</div>
+<div class="author">✍️ রবীন্দ্রনাথ ঠাকুর</div>
+<div class="info-box">
+<div class="poet-info">
+<div class="info-label">👤 কবি:</div>
+<div class="info-text"><span class="highlight">বিশ্বকবি</span> | রচনা: শিলাইদহ (১৮৯১-১৯০১)</div>
+</div>
+<div class="info-label">📖 কবিতা:</div>
+<div class="info-text">কাব্য: <span class="highlight">'সোনার তরী' (১৮৯৪)</span> | ছন্দ: পয়ার</div>
+<div class="info-label">💡 বিষয়:</div>
+<div class="info-text">জীবন ও কর্মের ক্ষণস্থায়িত্ব - তরী কর্ম নেয়, মানুষ থাকে</div>
+</div>
+</div>
+<div class="card" onclick="cardClick(this)">
+<div class="card-icon">🌟</div>
+<div class="item-title">৩. সুচেতনা</div>
+<div class="author">✍️ জীবনানন্দ দাশ</div>
+<div class="info-box">
+<div class="poet-info">
+<div class="info-label">👤 কবি:</div>
+<div class="info-text">জন্ম: <span class="highlight">১৭ ফেব্রুয়ারি, ১৮৯৯</span> | উপাধি: <span class="highlight">রূপসী বাংলার কবি</span></div>
+</div>
+<div class="info-label">📖 কবিতা:</div>
+<div class="info-text">কাব্য: 'সাতটি তারার তিমির' | বিষয়: <span class="highlight">চেতনা ও স্বপ্ন</span></div>
+<div class="info-label">💡 মূল:</div>
+<div class="info-text">মানুষের অন্তর্জগৎ, স্বপ্ন-বাস্তবতার দ্বন্দ্ব</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="footer">
+<p>📚 বাংলা সাহিত্যের অমূল্য রত্নগুলি আমাদের সাংস্কৃতিক ঐতিহ্যের অংশ 📚</p>
+</div>
+<div class="floating-btn" onclick="scrollToTop()">⬆️</div>
+</div>
+<script>
+let score=0;
+function createStars(){const c=document.getElementById('stars');for(let i=0;i<100;i++){const s=document.createElement('div');s.className='star';s.style.width=s.style.height=Math.random()*3+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';c.appendChild(s)}}
+function createParticles(){const chars=['📚','✨','🌟','💫','⭐'];setInterval(()=>{const p=document.createElement('div');p.className='particle';p.textContent=chars[Math.floor(Math.random()*chars.length)];p.style.left=Math.random()*100+'%';p.style.fontSize=Math.random()*20+10+'px';p.style.bottom='0';document.body.appendChild(p);setTimeout(()=>p.remove(),4000)},2000)}
+function cardClick(el){el.style.transform='scale(1.05) rotateY(10deg)';setTimeout(()=>el.style.transform='',300);score++;if(score%3===0)showAchievement()}
+function showAchievement(){const a=document.getElementById('achievement');a.style.display='block';setTimeout(()=>a.style.display='none',3000)}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;const w=(window.scrollY/h)*100;document.getElementById('progressBar').style.width=w+'%'});
+createStars();createParticles();
+</script>
+</body>
+</html>
